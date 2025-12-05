@@ -1,0 +1,319 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tharun R Ragav — Portfolio</title>
+  <meta name="description" content="Portfolio of Tharun R Ragav — UI/UX, VR, 3D, Web redesigns and Masters project." />
+
+  <style>
+    :root{
+      --bg:#0f1724; --card:#081024; --muted:#93a0b2; --accent:#67e8f9; --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    [data-theme='light']{
+      --bg: #f7fafc; --card: #ffffff; --muted: #475569; --accent:#0ea5e9; --glass: rgba(15,23,42,0.03);
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg), #071024);color: #e6eef6;min-height:100vh;}
+    main{max-width:var(--max-width);margin:36px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;gap:16px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#a78bfa);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{margin:0;font-size:20px}
+    .desc{color:var(--muted);font-size:14px}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:12px;font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 350px;gap:24px;align-items:start;margin-bottom:28px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    .cta{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--accent);color:#042f3a;padding:8px 12px;border-radius:10px;font-weight:700;border:none;cursor:pointer}
+
+    .tagline{font-size:18px;margin:6px 0 14px}
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{background:var(--glass);padding:8px 10px;border-radius:999px;color:var(--muted);font-weight:600;font-size:13px}
+
+    /* Project grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .proj{border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
+    .proj img{width:100%;height:180px;object-fit:cover;display:block}
+    .proj .meta{padding:12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.4));position:absolute;left:0;right:0;bottom:0;color:#fff}
+    .proj h3{margin:0;font-size:16px}
+    .proj p{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,0.85)}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      main{padding:14px}
+      .logo{width:46px;height:46px}
+      .grid{grid-template-columns:1fr}
+    }
+
+    footer{margin-top:36px;text-align:center;color:var(--muted);padding-bottom:36px}
+
+    /* modal viewer */
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60;}
+    .modal-inner{width:min(1100px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:14px;padding:18px}
+    .modal .close{float:right;border:none;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
+    .modal .project-body{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .modal img{width:100%;height:auto;border-radius:8px}
+    .meta-block{background:var(--glass);padding:12px;border-radius:10px}
+
+    /* small helper */
+    .muted{color:var(--muted)}
+    a.link{color:var(--accent);font-weight:700;text-decoration:none}
+    .small{font-size:13px}
+  </style>
+</head>
+<body data-theme="dark">
+  <main>
+    <header>
+      <div class="brand">
+        <img src="images/Picture1.png" alt="Tharun Ragav" class="logo"
+     style="width:100px;height:100px;object-fit:cover;border-radius:50%;" />
+
+        <div>
+          <h1>Tharun R Ragav</h1>
+          <div class="desc">MSc Interactive Media • UI/UX Designer • VR & Game Designer</div>
+        </div>
+      </div>
+
+     <!--  <div class="controls">
+        <nav aria-label="Main navigation">
+          <a href="#uiux">UI/UX</a>
+          <a href="#posters">Posters</a>
+          <a href="#vr">VR</a>
+          <a href="#web">Web</a>
+          <a href="#3d">3D</a>
+          <a href="#masters">Masters</a>
+        </nav>
+      </div> -->
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="card">
+          <div class="tagline">Designed user-centered interfaces by combining research, visual design, and interaction design principles to create intuitive and accessible digital experiences.</div>
+          <div class="skills">
+            <div class="pill">Unity (C#)</div>
+            <div class="pill">Blender</div>
+            <div class="pill">HTML/CSS/JS</div>
+            <div class="pill">GIMP / Python</div>
+            <div class="pill">UI/UX Research</div>
+            <div class="pill">VR Design</div>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:8px">
+            <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:12px">
+          <div class="card" style="flex:1">
+            <h4 style="margin:0 0 6px">Quick facts</h4>
+            <p class="muted small" style="margin:0">MSc Interactive Media — University College Cork • Interests: VR, Interaction Design, Game UX</p>
+          </div>
+          <div class="card" style="width:220px">
+            <h4 style="margin:0 0 6px">Availability</h4>
+            <p class="muted small" style="margin:0">Open to freelance & collaboration. <a class="link" href="mailto:tharun1910@gmail.com">Email</a></p>
+          </div>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Featured</h3>
+          <p class="muted small">Masters Project: Interactive VR experience — Pompeii Volcanic Eruption (2019). Click to explore.</p>
+          <img src="images/vr/Picture6.png" alt="Masters project thumbnail" style="width:100%;margin-top:12px;border-radius:8px;object-fit:cover;height:200px">
+        </div>
+      </aside>
+    </section>
+
+    <!-- Projects grid (data driven) -->
+    <section id="projects">
+      <h2 style="margin-bottom:8px">Selected Work</h2>
+      <p class="muted small">Click any project card to open details, images and links.</p>
+
+      <div class="grid" id="projectGrid">
+        <!-- project cards injected by script -->
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+  <div class="card">
+    <h3>Contact</h3>
+    <p class="muted small">
+      Email: <a class="link" href="mailto:tharun1910@gmail.com">tharun1910@gmail.com</a><br>
+      GitHub: <a class="link" href="https://github.com/tharunragav19/Tharun-Ragav">https://github.com/tharunragav19/Tharun-Ragav</a><br>
+      LinkedIn: <a class="link" href="https://www.linkedin.com/in/tharun-ragav-37b743256/">https://www.linkedin.com/in/tharun-ragav-37b743256/</a>
+    </p>
+    </p>
+    <button type="button" onclick="toggleTheme()" class="btn" 
+      style="background:transparent;color:var(--accent);border:1px solid var(--accent)">
+      Toggle theme
+    </button>
+  </div>
+</section>
+
+    <footer>
+      Built with ❤️ • Tharun R Ragav • <span class="muted">MSc Interactive Media</span>
+    </footer>
+  </main>
+
+  <!-- Modal viewer (hidden) -->
+  <div id="modal" class="modal" style="display:none">
+    <div class="modal-inner" role="dialog" aria-modal="true">
+      <button class="close" onclick="closeModal()">✕</button>
+      <div id="modalContent" class="project-body">
+        <!-- content injected -->
+      </div>
+    </div>
+  </div>
+
+  <template id="project-template">
+    <div style="display:flex;gap:16px;align-items:start">
+      <div style="flex:1">
+        <img id="modal-main" src="" alt="project image" />
+        <div id="extra-images" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"></div>
+      </div>
+
+      <aside style="width:320px">
+        <h2 id="modal-title"></h2>
+        <div class="muted small" id="modal-tools"></div>
+        <div style="height:12px"></div>
+        <div class="meta-block" id="modal-desc"></div>
+        <div style="height:12px"></div>
+        <div class="meta-block">
+          <div style="display:flex;gap:8px;flex-direction:column">
+            <div><strong>Role</strong>: <span id="modal-role"></span></div>
+            <div><strong>Year</strong>: <span id="modal-year"></span></div>
+            <div><a id="modal-link" class="link" href="#" target="_blank">View live / repo</a></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </template>
+
+  <script>
+  // Replace these project entries with your real content. Each project should include a thumbnail and an array of image paths.
+  const projects = [
+    {
+      id: 'masters',
+      title: 'Masters Project — Pompeii VR',
+      thumb: 'images/vr/Picture7.png',
+      video: 'images/masters/Masters Project_Unity.mp4',
+      tools: 'Unity, C#, Blender',
+      role: 'Lead Designer & Developer',
+      year: '2025',
+      desc: 'An interactive VR experience simulating the eruption of Mount Vesuvius…',
+      link: '#'
+    },
+    {
+      id: 'uiux', title: 'UI/UX Certificates & Case Studies', thumb: 'images/uiux/Picture1.png',
+      images: ['images/uiux/Picture1.png','images/uiux/Picture2.png'], tools: 'Figma, Adobe XD, Usability Testing', role:'UI/UX Researcher', year:'2024', desc:'Collection of certificates and case studies showcasing usability flows, wireframes, and high-fidelity prototypes.', link:'#'
+    },
+    {
+      id: 'posters', title: 'Poster Design (GIMP & Python)', thumb: 'images/posters/Picture3.png',
+      images: ['images/posters/Picture3.png','images/posters/Picture4.png'], tools:'GIMP, Python (scripted layouts)', role:'Designer', year:'2025', desc:'A set of posters generated and edited using GIMP and Python scripts for batch processing and creative effects.', link:'#'
+    },
+    {
+      id: 'vr', title: 'VR Environment Design', thumb: 'images/vr/Picture8.png',
+      images: ['images/vr/Picture5.png','images/vr/Picture6.png','images/vr/Picture7.png','images/vr/Picture8.png'], tools:'Unity, C#', role:'Environment Designer', year:'2025', desc:'Large-scale interactive VR spaces created for immersive learning and research.', link:'#'
+    },
+    {
+      id: 'web', title: 'Website Re-Design', thumb: 'images/web/Picture9.png',
+      images: ['images/web/Picture9.png','images/web/Picture10.png','images/web/Picture11.png'], tools:'HTML, CSS, JavaScript', role:'Front-end Dev', year:'2025', desc:'Re-design of an existing website to improve accessibility, responsiveness and conversion.', link:'#'
+    },
+    {
+      id: '3d', title: '3D Modeling & Animation (Blender)', thumb: 'images/3d/Picture12.png',
+      images: ['images/3d/Picture12.png'], tools:'Blender, Substance Painter', role:'3D Artist', year:'2024', desc:'3D assets, animations and rigs created for game prototypes and visualisation', link:'#'
+    }
+  ];
+
+  // Build grid
+  const grid = document.getElementById('projectGrid');
+  projects.forEach(p=>{
+    const card = document.createElement('div'); card.className='proj card';
+    card.tabIndex=0;
+    card.setAttribute('data-id',p.id);
+
+    const img = document.createElement('img'); img.src=p.thumb; img.alt=p.title;
+    const meta = document.createElement('div'); meta.className='meta';
+    const h3 = document.createElement('h3'); h3.textContent=p.title;
+    const small = document.createElement('p'); small.textContent=p.tools;
+    meta.appendChild(h3); meta.appendChild(small);
+    card.appendChild(img); card.appendChild(meta);
+
+    card.addEventListener('click', ()=> openModal(p.id));
+    card.addEventListener('keydown', (e)=>{ if(e.key==='Enter') openModal(p.id) });
+
+    grid.appendChild(card);
+  });
+
+  function openModal(id){
+    const p = projects.find(x=>x.id===id);
+    if(!p) return;
+    const tpl = document.getElementById('project-template');
+    const clone = tpl.content.cloneNode(true);
+    const main = clone.getElementById('modal-main');
+
+if (p.video) {
+    const videoEl = document.createElement('video');
+    videoEl.src = p.video;
+    videoEl.controls = true;
+    videoEl.style.width = '100%';
+    videoEl.style.borderRadius = '8px';
+
+    main.replaceWith(videoEl);
+} else {
+    main.src = p.images[0] || p.thumb;
+}
+    clone.getElementById('modal-title').textContent = p.title;
+    clone.getElementById('modal-tools').textContent = p.tools;
+    clone.getElementById('modal-desc').textContent = p.desc;
+    clone.getElementById('modal-role').textContent = p.role;
+    clone.getElementById('modal-year').textContent = p.year;
+    const link = clone.getElementById('modal-link'); link.href = p.link; if(!p.link||p.link==='#') link.style.display='none';
+
+    const extra = clone.getElementById('extra-images');
+    (p.images||[]).slice(1).forEach(src=>{
+      const im = document.createElement('img'); im.src=src; im.style.width='90px'; im.style.height='60px'; im.style.objectFit='cover'; im.style.borderRadius='8px'; im.tabIndex=0;
+      im.addEventListener('click', ()=> document.getElementById('modal-main').src = src);
+      extra.appendChild(im);
+    });
+
+    const cont = document.getElementById('modalContent');
+    cont.innerHTML='';
+    cont.appendChild(clone);
+    document.getElementById('modal').style.display='flex';
+  }
+  function closeModal(){ document.getElementById('modal').style.display='none'; }
+
+  // Theme toggle
+  function toggleTheme(){
+    const el = document.body;
+    if(el.getAttribute('data-theme')==='light') el.setAttribute('data-theme','dark'); else el.setAttribute('data-theme','light');
+  }
+
+  // Keyboard escape to close modal
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeModal(); });
+
+  // Accessibility: focus trap when modal open (simple)
+  document.getElementById('modal').addEventListener('click', (e)=>{ if(e.target.id==='modal') closeModal(); });
+
+  // Note: if images aren't available locally, replace paths with online urls or svg placeholders.
+  </script>
+
+</body>
+</html>
